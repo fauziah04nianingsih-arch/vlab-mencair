@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VLab – Mencair | Media Interaktif Kelas IV</title>
+    <style>
+        :root {
+            --primary-color: #2a75d3;
+            --secondary-color: #a3cef1;
+            --bg-color: #e7f3ff;
+            --card-bg: #ffffff;
+            --text-color: #2c3e50;
+            --accent-color: #ff7675;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            background: linear-gradient(135deg, #3a7bd5, #3a6073);
+            color: white;
+            width: 100%;
+            text-align: center;
+            padding: 2rem 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            margin: 5px 0 0 0;
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 2rem 0;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            border: 2px solid #d2e4f6;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+            margin-top: 0;
+        }
+
+        /* Form Identitas */
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--secondary-color);
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus, textarea:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        /* Petunjuk */
+        ol {
+            padding-left: 1.2rem;
+            line-height: 1.6;
+        }
+
+        /* Alat dan Bahan */
+        .alat-bahan-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            text-align: center;
+        }
+
+        .alat-item {
+            background: #f0f7ff;
+            padding: 1rem;
+            border-radius: 15px;
+            border: 1px dashed var(--primary-color);
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        /* Area Simulasi */
+        .simulasi-box {
+            background: #f5f6fa;
+            border-radius: 15px;
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        /* Kontrol Panel Atas */
+        .control-panel-top {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            background: #fff;
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            margin-bottom: 1rem;
+            border: 2px solid var(--secondary-color);
+        }
+
+        .lab-environment {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            min-height: 250px;
+            background: #eef2f7;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 2px inset #fff;
+        }
+
+        .freezer-box {
+            width: 160px;
+            height: 200px;
+            background: #dfe6e9;
+            border: 4px solid #b2bec3;
+            border-radius: 10px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .freezer-box.open {
+            background: #b2bec3;
+        }
+
+        .freezer-door {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #74b9ff;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            transition: transform 0.5s;
+            transform-origin: left;
+            z-index: 5;
+            box-shadow: 3px 0 5px rgba(0,0,0,0.2);
+        }
+
+        .freezer-box.open .freezer-door {
+            transform: rotateY(-110deg);
+        }
+
+        .cetakan-es {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
+            background: #fff;
+            padding: 6px;
+            border-radius: 5px;
+            border: 1px solid #0984e3;
+            z-index: 1;
+        }
+
+        .es-batu {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #e0f7fa, #81d4fa);
+            border-radius: 4px;
+            cursor: grab;
+            box-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+            transition: opacity 0.3s;
+        }
+
+        .es-batu.dragging {
+            opacity: 0.5;
+        }
+
+        /* Gelas Ukur Skala 50 - 10 dari atas ke bawah */
+        .gelas-ukur {
+            width: 140px;
+            height: 210px;
+            border: 4px solid #74b9ff;
+            border-top: none;
+            border-radius: 0 0 15px 15px;
+            position: relative;
+            background: rgba(255, 255, 255, 0.6);
+            display: flex;
+            flex-direction: column-reverse;
+            align-items: center;
+            padding-bottom: 5px;
+            box-sizing: border-box;
+        }
+
+        .skala-container {
+            position: absolute;
+            left: 5px;
+            height: 90%;
+            top: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            color: #2a75d3;
+            font-size: 0.75rem;
+            font-weight: bold;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .skala-grid-line {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            height: 14px;
+        }
+
+        .garis {
+            width: 12px;
+            height: 2px;
+            background-color: #74b9ff;
+        }
+
+        /* Air hasil mencair mencapai skala tepat di 40ml */
+        .air-wadah {
+            width: 100%;
+            background: linear-gradient(to top, #2980b9, #3498db);
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            transition: height 0.5s ease;
+            border-radius: 0 0 10px 10px;
+            z-index: 1;
+            height: 0px;
+        }
+
+        /* Formasi Grid Tumpukan 3x3 Menumpuk Ke Atas */
+        .es-di-gelas {
+            display: grid;
+            grid-template-columns: repeat(3, 24px);
+            gap: 4px;
+            width: max-content;
+            position: absolute;
+            bottom: 8px;
+            z-index: 2;
+            grid-auto-rows: 24px;
+        }
+
+        /* Kontrol Panel Bawah (Tombol-tombol) */
+        .control-panel-bottom {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            background: #fff;
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .display-info {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .display-info span {
+            color: var(--primary-color);
+            font-size: 1.4rem;
+        }
+
+        /* Info Penjelasan */
+        .info-penjelasan {
+            margin-top: 1.2rem;
+            padding: 1rem;
+            background-color: #eef7ff;
+            border-left: 5px solid var(--primary-color);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #34495e;
+        }
+
+        /* Rekan Data Digital Lab */
+        .digital-lab-box {
+            margin-top: 1rem;
+            background: #ffffff;
+            border: 2px dashed #3a7bd5;
+            border-radius: 10px;
+            padding: 1rem;
+        }
+
+        .digital-lab-box h4 {
+            margin: 0 0 10px 0;
+            color: #3a7bd5;
+            text-align: center;
+        }
+
+        .digital-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        .digital-table th, .digital-table td {
+            border: 1px solid #d2e4f6;
+            padding: 6px;
+            text-align: center;
+        }
+
+        .digital-table th {
+            background-color: #f0f7ff;
+            color: #2a75d3;
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #1a5ca8;
+        }
+
+        .btn-reset {
+            background-color: #e74c3c;
+        }
+
+        .btn-reset:hover {
+            background-color: #c0392b;
+        }
+
+        .btn:disabled {
+            background-color: #b2bec3;
+            cursor: not-allowed;
+        }
+
+        /* Tabel Hasil */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th, td {
+            border: 2px solid var(--secondary-color);
+            padding: 0.8rem;
+            text-align: center;
+        }
+
+        th {
+            background-color: #f0f7ff;
+            color: var(--primary-color);
+        }
+
+        td input {
+            width: 80%;
+            padding: 0.4rem;
+            text-align: center;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        /* Pertanyaan */
+        .pertanyaan-box {
+            margin-bottom: 1.5rem;
+        }
+
+        /* Download Section */
+        .download-box {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .btn-download {
+            background-color: #27ae60;
+            font-size: 1.2rem;
+            padding: 1rem 2.5rem;
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4);
+        }
+
+        .btn-download:hover {
+            background-color: #219653;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>VLab – Mencair</h1>
+        <p>Media Interaktif Perubahan Wujud Zat | Untuk Kelas IV SD/MI</p>
+    </header>
+
+    <div class="container">
+
+        <div class="card">
+            <h2>1. Identitas Peserta Didik</h2>
+            <div class="form-group">
+                <label for="nama">Nama Lengkap:</label>
+                <input type="text" id="nama" placeholder="Masukkan nama lengkapmu...">
+            </div>
+            <div class="form-group">
+                <label for="kelas">Kelas / Nomor Absen:</label>
+                <input type="text" id="kelas" placeholder="Contoh: IV A / 01">
+            </div>
+            <div class="form-group">
+                <label for="sekolah">Asal Sekolah / Madrasah:</label>
+                <input type="text" id="sekolah" placeholder="Masukkan nama sekolahmu...">
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>2. Petunjuk Praktikum</h2>
+            <ol>
+                <li>Isi identitas diri kamu pada bagian di atas terlebih dahulu.</li>
+                <li>Klik pada gambar <strong>Freezer</strong> untuk membukanya.</li>
+                <li>Pindahkan (Drag & Drop / Klik) satu per satu seluruh <strong>es batu (9 kotak)</strong> dari cetakan di dalam freezer ke dalam <strong>gelas ukur</strong>.</li>
+                <li>Setelah semua es batu masuk, klik tombol <strong>"Mulai Amati"</strong>.</li>
+                <li>Perhatikan perubahan es batu setiap 5 menit. Isilah tabel hasil pengamatan sesuai dengan angka yang terekam pada layar simulasi!</li>
+                <li>Jawablah pertanyaan pendukung dan tuliskan kesimpulan praktikummu di kolom yang disediakan.</li>
+                <li>Jika sudah selesai, klik tombol <strong>"Unduh Hasil Praktikum"</strong> di paling bawah untuk menyimpan hasil belajarmu.</li>
+            </ol>
+        </div>
+
+        <div class="card">
+            <h2>3. Alat dan Bahan</h2>
+            <div class="alat-bahan-grid">
+                <div class="alat-item">🥤 <br>1 Gelas Ukur <br>(Skala 50 - 10 ml)</div>
+                <div class="alat-item">🧊 <br>1 Cetakan Es<br>(9 Kotak Kecil)</div>
+                <div class="alat-item">❄️ <br>Freezer<br>(Bisa Buka-Tutup)</div>
+                <div class="alat-item">⏱️ <br>Timer Otomatis</div>
+                <div class="alat-item">🌡️ <br>Thermometer</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>4. Simulasi Praktikum</h2>
+            <p style="color: #7f8c8d; font-style: italic;">Silakan klik Freezer untuk membuka, lalu masukkan es batu ke dalam gelas ukur.</p>
+            
+            <div class="simulasi-box">
+                
+                <div class="control-panel-top">
+                    <div class="display-info">
+                        ⏱️ Waktu: <span id="timerDisplay">0</span> Menit
+                    </div>
+                    <div class="display-info">
+                        🌡️ Suhu: <span id="suhuDisplay">0</span> °C
+                    </div>
+                </div>
+
+                <div class="lab-environment">
+                    
+                    <div class="freezer-box" id="freezer" onclick="toggleFreezer()">
+                        <div class="freezer-door" id="freezerDoor">FREEZER<br>(Klik untuk Buka)</div>
+                        <div class="cetakan-es" id="cetakanEs">
+                            <div class="es-batu" draggable="true" id="es1" onclick="pindahEsManual(this)"></div>
+                            <div class="es-batu" draggable="true" id="es2" onclick="pindahEsManual(this)"></div>
+                            <div class="es-batu" draggable="true" id="es3" onclick="pindahEsManual(this)"></div>
+                            <div class="es-batu" draggable="true" id="es4" onclick="pindahEsManual(this)"></div>
+                            <div class="es-batu" draggable="true" id="es5" onclick="pindahEsManual(this)"></div>
+                            <div class="es-batu" draggable="true" id="es6" onclick="pindahEsManual(this)"></div>
+                            <div class="es-batu" draggable="true" id="es7" onclick="pindahEsManual(this)"></div>
+                            <div class="es-batu" draggable="true" id="es8" onclick="pindahEsManual(this)"></div>
+                            <div class="es-batu" draggable="true" id="es9" onclick="pindahEsManual(this)"></div>
+                        </div>
+                    </div>
+
+                    <div class="gelas-ukur" id="gelasUkur" ondragover="allowDrop(event)" ondrop="drop(event)">
+                        <div class="skala-container">
+                            <div class="skala-grid-line"><div class="garis"></div><span>50 ml</span></div>
+                            <div class="skala-grid-line"><div class="garis"></div><span>40 ml</span></div>
+                            <div class="skala-grid-line"><div class="garis"></div><span>30 ml</span></div>
+                            <div class="skala-grid-line"><div class="garis"></div><span>20 ml</span></div>
+                            <div class="skala-grid-line"><div class="garis"></div><span>10 ml</span></div>
+                        </div>
+                        <div class="air-wadah" id="airVisual"></div>
+                        <div class="es-di-gelas" id="esDiGelasContainer"></div>
+                    </div>
+
+                </div>
+
+                <div class="control-panel-bottom">
+                    <button class="btn" id="btnMulai" disabled onclick="mulaiSimulasi()">Mulai Amati</button>
+                    <button class="btn btn-reset" id="btnUlangi" onclick="ulangiPraktikum()">🔄 Ulangi Praktikum</button>
+                </div>
+
+                <div class="info-penjelasan">
+                    <strong>💡 Hubungan Waktu & Suhu pada Proses Mencair:</strong><br>
+                    Ketika es batu dikeluarkan dari freezer, lingkungan luar memiliki energi panas yang lebih tinggi. Seiring berjalannya <strong>Waktu</strong>, es akan terus menyerap panas tersebut sehingga mengakibatkan <strong>Suhu</strong> es naik secara bertahap dari minus derajat hingga melewati titik bekunya (0°C), yang menyebabkan es yang padat berubah seutuhnya menjadi zat cair.
+                </div>
+
+                <div class="digital-lab-box">
+                    <h4>💻 Rekan Data Digital Alat Laboratorium</h4>
+                    <table class="digital-table">
+                        <thead>
+                            <tr>
+                                <th>Waktu (Menit)</th>
+                                <th>Suhu Alat (°C)</th>
+                                <th>Status Wujud Zat</th>
+                            </tr>
+                        </thead>
+                        <tbody id="digitalTableBody">
+                            <tr>
+                                <td colspan="3" style="color: #95a5a6; font-style: italic;">Belum ada data. Silakan masukkan es dan klik Mulai Amati.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>5. Tabel Hasil Pengamatan</h2>
+            <p style="font-size: 0.9rem; color: #e74c3c;">*Isilah kolom Suhu (°C) secara mandiri sesuai angka yang muncul pada simulasi di atas setiap kali timer berubah!</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Waktu (Menit)</th>
+                        <th>Suhu (°C) hasil pengamatan siswa</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>0</td><td><input type="text" id="tabelSuhu0" placeholder="..."></td></tr>
+                    <tr><td>5</td><td><input type="text" id="tabelSuhu5" placeholder="..."></td></tr>
+                    <tr><td>10</td><td><input type="text" id="tabelSuhu10" placeholder="..."></td></tr>
+                    <tr><td>15</td><td><input type="text" id="tabelSuhu15" placeholder="..."></td></tr>
+                    <tr><td>20</td><td><input type="text" id="tabelSuhu20" placeholder="..."></td></tr>
+                    <tr><td>25</td><td><input type="text" id="tabelSuhu25" placeholder="..."></td></tr>
+                    <tr><td>30</td><td><input type="text" id="tabelSuhu30" placeholder="..."></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>6. Pertanyaan Pendukung</h2>
+            
+            <div class="pertanyaan-box">
+                <p><strong>1. Apa perubahan wujud yang terjadi pada es batu setelah dikeluarkan dari freezer dan didiamkan?</strong></p>
+                <textarea id="p1" rows="2" placeholder="Ketik jawabanmu di sini..."></textarea>
+            </div>
+
+            <div class="pertanyaan-box">
+                <p><strong>2. Pada suhu berapa derajat celsius (°C) es tersebut berubah wujud secara penuh?</strong></p>
+                <textarea id="p2" rows="2" placeholder="Ketik jawabanmu di sini..."></textarea>
+            </div>
+
+            <div class="pertanyaan-box">
+                <p><strong>3. Sebutkan 3 contoh lain dari proses perubahan wujud zat mencair di kehidupan sehari-hari!</strong></p>
+                <textarea id="p3" rows="3" placeholder="Contoh: 1...  2...  3..."></textarea>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>7. Kesimpulan</h2>
+            <p>Tuliskan kesimpulan dari hasil praktikum mengenai proses mencair yang telah kamu lakukan:</p>
+            <textarea id="kesimpulan" rows="4" placeholder="Tulis kesimpulanmu di sini..."></textarea>
+        </div>
+
+        <div class="download-box">
+            <button class="btn btn-download" onclick="unduhLaporanWord()">💾 Unduh Hasil Praktikum</button>
+        </div>
+
+    </div>
+
+    <script>
+        let freezerTerbuka = false;
+        let jumlahEsDiGelas = 0;
+        let totalEs = 9; 
+        let timerWaktu = 0;
+        let intervalSimulasi;
+
+        // Data array konstan untuk simulasi praktikum
+        const daftarSuhu = [0, 4, 10, 18, 23, 26, 28];
+        const statusWujud = [
+            "Padat (Es Batu Dingin)", 
+            "Padat Mulai Meleleh", 
+            "Proses Mencair (Sebagian Air)", 
+            "Proses Mencair (Dominan Air)",
+            "Mencair Sempurna (Zat Cair)", 
+            "Zat Cair Suhu Ruang", 
+            "Zat Cair Stabil"
+        ];
+
+        // Fungsi Buka Tutup Freezer
+        function toggleFreezer() {
+            const freezer = document.getElementById('freezer');
+            const door = document.getElementById('freezerDoor');
+            freezerTerbuka = !freezerTerbuka;
+            
+            if(freezerTerbuka) {
+                freezer.classList.add('open');
+                door.innerText = "TERBUKA";
+            } else {
+                freezer.classList.remove('open');
+                door.innerText = "FREEZER (Klik untuk Buka)";
+            }
+        }
+
+        // Fitur Drag & Drop
+        function inisialisasiDragDrop() {
+            const esBatues = document.querySelectorAll('.es-batu');
+            esBatues.forEach(es => {
+                es.addEventListener('dragstart', (e) => {
+                    if(!freezerTerbuka) {
+                        alert('Buka pintu freezer terlebih dahulu!');
+                        e.preventDefault();
+                        return;
+                    }
+                    e.dataTransfer.setData('text/plain', e.target.id);
+                });
+            });
+        }
+        inisialisasiDragDrop();
+
+        function allowDrop(e) {
+            e.preventDefault();
+        }
+
+        function drop(e) {
+            e.preventDefault();
+            const idEs = e.dataTransfer.getData('text');
+            const elemenEs = document.getElementById(idEs);
+            if(elemenEs) {
+                pindahkanKeGelas(elemenEs);
+            }
+        }
+
+        function pindahEsManual(elemen) {
+            if(!freezerTerbuka) {
+                alert('Buka pintu freezer terlebih dahulu!');
+                return;
+            }
+            pindahkanKeGelas(elemen);
+        }
+
+        // Fungsi memindahkan es ke dalam formasi 3x3 tertumpuk rapi (Baris bawah terisi penuh dulu)
+        function pindahkanKeGelas(elemenEs) {
+            const wadahGelas = document.getElementById('esDiGelasContainer');
+            
+            // Susun urutan berdasarkan indeks penempatan 0-8 agar terisi di bawah dulu
+            // Baris 1 (paling bawah): kolom 1,2,3 -> Baris 2 (tengah): kolom 1,2,3 -> Baris 3 (atas): kolom 1,2,3
+            const row = Math.floor(jumlahEsDiGelas / 3) + 1;
+            const col = (jumlahEsDiGelas % 3) + 1;
+            
+            // Atur grid area secara spesisi ke elemen es batu yang dipindahkan
+            // CSS grid-row dimulai dari bawah jika urutan penumpukannya terbalik atau disesuaikan
+            elemenEs.style.gridRow = 4 - row; 
+            elemenEs.style.gridColumn = col;
+
+            wadahGelas.appendChild(elemenEs);
+            elemenEs.removeAttribute('draggable');
+            elemenEs.onclick = null;
+            jumlahEsDiGelas++;
+
+            if(jumlahEsDiGelas === totalEs) {
+                document.getElementById('btnMulai').disabled = false;
+                document.getElementById('suhuDisplay').innerText = "0";
+            }
+        }
+
+        // Menampilkan baris baru ke tabel digital lab
+        function updateDigitalTable(menit, suhu, status) {
+            const tbody = document.getElementById('digitalTableBody');
+            if(menit === 0) {
+                tbody.innerHTML = ""; // Bersihkan placeholder awal
+            }
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td><b>${menit}</b></td><td>${suhu} °C</td><td><span style="color: #2980b9; font-weight: bold;">${status}</span></td>`;
+            tbody.appendChild(tr);
+        }
+
+        // Fungsi Simulasi Timer & Suhu Berjalan
+        function mulaiSimulasi() {
+            document.getElementById('btnMulai').disabled = true;
+            timerWaktu = 0;
+            let indeks = 0;
+
+            // Catat data awal menit ke-0
+            updateDigitalTable(timerWaktu, daftarSuhu[indeks], statusWujud[indeks]);
+
+            intervalSimulasi = setInterval(() => {
+                timerWaktu += 5;
+                indeks++;
+                
+                document.getElementById('timerDisplay').innerText = timerWaktu;
+                document.getElementById('suhuDisplay').innerText = daftarSuhu[indeks];
+
+                // Catat perubahan data ke tabel digital lab setiap kelipatan 5 menit
+                updateDigitalTable(timerWaktu, daftarSuhu[indeks], statusWujud[indeks]);
+
+                // Efek air naik di dalam gelas ukur tepat menyentuh skala 40ml (tinggi maksimal setara 128px)
+                let persentaseAir = (timerWaktu / 30) * 128; 
+                document.getElementById('airVisual').style.height = persentaseAir + 'px';
+                
+                // Menghapus es batu dari tumpukan paling atas terlebih dahulu saat mencair
+                if(timerWaktu === 10) {
+                    hapusBeberapaEs(3);
+                } else if(timerWaktu === 20) {
+                    hapusBeberapaEs(3);
+                } else if(timerWaktu === 30) {
+                    hapusBeberapaEs(3);
+                }
+
+                if(timerWaktu >= 30) {
+                    clearInterval(intervalSimulasi);
+                    alert("Praktikum Selesai! Air hasil mencair kini telah mencapai garis skala 40 ml. Silakan lengkapi tabel, jawab Pertanyaan, lalu unduh laporan hasil.");
+                }
+            }, 1500); 
+        }
+
+        function hapusBeberapaEs(jumlah) {
+            const container = document.getElementById('esDiGelasContainer');
+            for(let i=0; i<jumlah; i++) {
+                if(container.lastChild) {
+                    container.removeChild(container.lastChild);
+                }
+            }
+        }
+
+        // Fungsi Reset / Ulangi Praktikum Sekali Klik
+        function ulangiPraktikum() {
+            clearInterval(intervalSimulasi);
+            timerWaktu = 0;
+            jumlahEsDiGelas = 0;
+            freezerTerbuka = false;
+
+            document.getElementById('timerDisplay').innerText = "0";
+            document.getElementById('suhuDisplay').innerText = "0";
+            document.getElementById('btnMulai').disabled = true;
+            document.getElementById('airVisual').style.height = "0px";
+
+            // Tutup kembali pintu freezer
+            const freezer = document.getElementById('freezer');
+            const door = document.getElementById('freezerDoor');
+            freezer.classList.remove('open');
+            door.innerText = "FREEZER (Klik untuk Buka)";
+
+            // Kosongkan dan kembalikan struktur 9 es ke dalam cetakan awal
+            const cetakan = document.getElementById('cetakanEs');
+            const kontainerGelas = document.getElementById('esDiGelasContainer');
+            cetakan.innerHTML = "";
+            kontainerGelas.innerHTML = "";
+
+            for(let i = 1; i <= 9; i++) {
+                const esBaru = document.createElement('div');
+                esBaru.className = "es-batu";
+                esBaru.setAttribute('draggable', 'true');
+                esBaru.id = `es${i}`;
+                esBaru.style.gridRow = "";
+                esBaru.style.gridColumn = "";
+                esBaru.onclick = function() { pindahEsManual(this); };
+                cetakan.appendChild(esBaru);
+            }
+
+            // Reset Rekan Tabel Digital Lab ke default kosong
+            document.getElementById('digitalTableBody').innerHTML = `
+                <tr>
+                    <td colspan="3" style="color: #95a5a6; font-style: italic;">Belum ada data. Silakan masukkan es dan klik Mulai Amati.</td>
+                </tr>
+            `;
+
+            // Reset input tabel siswa dan pertanyaan
+            for(let m = 0; m <= 30; m += 5) {
+                document.getElementById(`tabelSuhu${m}`).value = "";
+            }
+
+            inisialisasiDragDrop();
+            alert("Simulasi berhasil diulang! Silakan buka pintu freezer untuk memulai kembali.");
+        }
+
+        // Menyimpan Hasil Belajar Ke Microsoft Word (.doc)
+        function unduhLaporanWord() {
+            const nama = document.getElementById('nama').value || 'Nama belum diisi';
+            const kelas = document.getElementById('kelas').value || 'IV A / 01';
+            const sekolah = document.getElementById('sekolah').value || 'Sekolah belum diisi';
+            
+            const s0 = document.getElementById('tabelSuhu0').value || '-';
+            const s5 = document.getElementById('tabelSuhu5').value || '-';
+            const s10 = document.getElementById('tabelSuhu10').value || '-';
+            const s15 = document.getElementById('tabelSuhu15').value || '-';
+            const s20 = document.getElementById('tabelSuhu20').value || '-';
+            const s25 = document.getElementById('tabelSuhu25').value || '-';
+            const s30 = document.getElementById('tabelSuhu30').value || '-';
+
+            const p1 = document.getElementById('p1').value || 'Belum dijawab';
+            const p2 = document.getElementById('p2').value || 'Belum dijawab';
+            const p3 = document.getElementById('p3').value || 'Belum dijawab';
+            const kesimpulan = document.getElementById('kesimpulan').value || 'Belum diisi';
+
+            const htmlContent = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+                <head><title>Laporan Praktikum VLab</title>
+                <style>
+                    body { font-family: Arial, sans-serif; line-height: 1.6; }
+                    h1 { color: #2a75d3; text-align: center; }
+                    .info-table, .data-table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+                    .data-table th, .data-table td { border: 1px solid #000; padding: 8px; text-align: center; }
+                    .data-table th { background-color: #f2f2f2; }
+                    .section-title { font-weight: bold; background-color: #e7f3ff; padding: 5px; margin-top: 20px; border-left: 5px solid #2a75d3; }
+                </style>
+                </head>
+                <body>
+                    <h1>LAPORAN HASIL PRAKTIKUM VLAB – MENCAIR</h1>
+                    <p style="text-align: center; font-weight: bold;">Keterangan: Sudah Melakukan Praktikum</p>
+                    <hr/>
+                    
+                    <div class="section-title">A. IDENTITAS PESERTA DIDIK</div>
+                    <table class="info-table">
+                        <tr><td style="width: 200px;"><b>Nama Lengkap</b></td><td>: ${nama}</td></tr>
+                        <tr><td><b>Kelas / No. Absen</b></td><td>: ${kelas}</td></tr>
+                        <tr><td><b>Asal Sekolah/Madrasah</b></td><td>: ${sekolah}</td></tr>
+                    </table>
+
+                    <div class="section-title">B. HASIL PENGAMATAN TABEL SUHU (30 MENIT)</div>
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>Waktu (Menit)</th><th>Suhu (&deg;C) Hasil Pengamatan Siswa</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>0</td><td>${s0}</td></tr>
+                            <tr><td>5</td><td>${s5}</td></tr>
+                            <tr><td>10</td><td>${s10}</td></tr>
+                            <tr><td>15</td><td>${s15}</td></tr>
+                            <tr><td>20</td><td>${s20}</td></tr>
+                            <tr><td>25</td><td>${s25}</td></tr>
+                            <tr><td>30</td><td>${s30}</td></tr>
+                        </tbody>
+                    </table>
+
+                    <div class="section-title">C. JAWABAN PERTANYAAN PENDUKUNG</div>
+                    <p><b>1. Apa perubahan wujud yang terjadi pada es batu setelah dikeluarkan dari freezer dan didiamkan?</b><br/>
+                    Jawaban: ${p1}</p>
+                    
+                    <p><b>2. Pada suhu berapa derajat celsius (&deg;C) es tersebut berubah wujud secara penuh?</b><br/>
+                    Jawaban: ${p2}</p>
+                    
+                    <p><b>3. Sebutkan 3 contoh lain dari proses perubahan wujud zat mencair di kehidupan sehari-hari!</b><br/>
+                    Jawaban: ${p3}</p>
+
+                    <div class="section-title">D. KESIMPULAN</div>
+                    <p>${kesimpulan}</p>
+                </body>
+                </html>
+            `;
+
+            const blob = new Blob(['\ufeff' + htmlContent], {
+                type: 'application/msword'
+            });
+
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Laporan_VLab_Mencair_${nama.replace(/\s+/g, '_')}.doc`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
